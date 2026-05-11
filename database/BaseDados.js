@@ -73,10 +73,6 @@ export async function initDatabase() {
   await executeSql('CREATE INDEX IF NOT EXISTS idx_jogos_nome ON jogos(nome);');
 }
 
-/* =========================
- * Usuários
- * ========================= */
-
 export async function criarUsuarioAsync({ nome, email, senhaHash, senhaSalt }) {
   const now = new Date().toISOString();
 
@@ -108,10 +104,6 @@ export async function buscarUsuarioPorIdAsync(id) {
 
   return rowsToArray(result.rows)[0] || null;
 }
-
-/* =========================
- * Jogos - API moderna com Promise
- * ========================= */
 
 export async function adicionarJogoAsync({ usuarioId, nome, plataforma, genero, nota, sobre }) {
   const now = new Date().toISOString();
@@ -222,10 +214,6 @@ export async function excluirJogoAsync(id, usuarioId) {
 
   return result.rowsAffected;
 }
-
-/* =========================
- * Compatibilidade com seu código antigo
- * ========================= */
 
 export const adicionarJogo = (nome, plataforma, genero, nota, sobre, callback, usuarioId = null) => {
   adicionarJogoAsync({ usuarioId, nome, plataforma, genero, nota, sobre })
